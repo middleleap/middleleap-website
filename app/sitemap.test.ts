@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { unlistedRoutes } from "@/lib/routes";
 import sitemap from "./sitemap";
 
 // public/llms.txt is the third hand-maintained list of site routes (after
@@ -33,7 +34,10 @@ function collectRoutes(directory: string, prefix = ""): string[] {
 }
 
 describe("sitemap route parity", () => {
-  const filesystemRoutes = collectRoutes("app").sort();
+  const unlisted: readonly string[] = unlistedRoutes;
+  const filesystemRoutes = collectRoutes("app")
+    .filter((route) => !unlisted.includes(route))
+    .sort();
   const sitemapPaths = sitemap()
     .map((entry) => {
       const url = new URL(entry.url);

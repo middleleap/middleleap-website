@@ -33,3 +33,10 @@ export const routes = [
   { path: "/privacy", contentUpdated: "2026-11-14", changeFrequency: "yearly", priority: 0.2 },
   { path: "/venture-submission-terms", contentUpdated: "2026-11-14", changeFrequency: "yearly", priority: 0.2 },
 ] as const satisfies readonly RouteMeta[];
+
+/**
+ * Pages that exist but are shared by link only: never in the sitemap, the
+ * Markdown twins, llms.txt or any navigation, and served with noindex. The
+ * sitemap parity test skips exactly these.
+ */
+export const unlistedRoutes = ["/open-finance/preview"] as const;

@@ -22,3 +22,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Unlisted feedback page (app/open-finance/preview): shared by link only.
+/open-finance/preview
+  X-Robots-Tag: noindex, nofollow
