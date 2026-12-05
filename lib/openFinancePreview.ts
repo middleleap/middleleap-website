@@ -1,7 +1,7 @@
 // Content for /open-finance/preview, the unlisted feedback page.
 //
 // Everything here is public: Nebras community hub metrics, banks' own
-// announcements, and fictional banks (Meridian, Afaq, Example Bank).
+// announcements, and fictional banks (Meridian, Liwa, Example Bank).
 // Nothing from client work belongs in this file.
 
 export const previewDataAsOf = "29 Nov 2026";

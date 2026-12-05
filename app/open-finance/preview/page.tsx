@@ -148,7 +148,7 @@ export default function OpenFinancePreviewPage() {
         <h2 id="journeys-title">Journey explorer: <em>what customers see</em></h2>
         <p className={styles.intro}>
           Three journeys, shown as stills here and clickable in a walkthrough. The bank is fictional
-          (&quot;Meridian&quot;), as is the customer&apos;s other bank (&quot;Afaq&quot;). The
+          (&quot;Meridian&quot;), as is the customer&apos;s other bank (&quot;Liwa&quot;). The
           middle screen follows the layout of the Al Tareq customer experience standard for data
           sharing; the bank&apos;s own screens are illustrative.
         </p>
@@ -164,14 +164,14 @@ export default function OpenFinancePreviewPage() {
                   <strong className={styles.appTitle}>Add money from your other bank</strong>
                   <div className={styles.panel}>
                     <div className={styles.small}>From</div>
-                    <div className={styles.line}><b>Afaq Bank · Current</b><span>••4821</span></div>
+                    <div className={styles.line}><b>Liwa Bank · Current</b><span>••4821</span></div>
                     <div className={styles.small}>To</div>
                     <div className={styles.line}><b>Meridian Everyday</b><span>••0937</span></div>
                   </div>
                   <div className={styles.amount}>AED 10,000</div>
                   <div className={styles.panel}><span className={styles.ok}>✓ Name check passed (where available)</span><br /><span className={styles.small}>The receiving account belongs to S. Al Mansoori</span></div>
-                  <div className={styles.appCta}>Continue to Afaq Bank</div>
-                  <span className={`${styles.small} ${styles.centre}`}>You approve the payment in Afaq&apos;s app</span>
+                  <div className={styles.appCta}>Continue to Liwa Bank</div>
+                  <span className={`${styles.small} ${styles.centre}`}>You approve the payment in Liwa&apos;s app</span>
                 </div>
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function OpenFinancePreviewPage() {
             <div className={styles.device} aria-hidden="true">
               <div className={`${styles.screen} ${styles.atScreen}`}>
                 <div className={styles.status}><span>9:41</span><span>5G</span></div>
-                <div className={`${styles.appHead} ${styles.atHead}`}><span className={`${styles.appLogo} ${styles.afaq}`}><i />Afaq Bank</span><span className={styles.tag}>Data sharing</span></div>
+                <div className={`${styles.appHead} ${styles.atHead}`}><span className={`${styles.appLogo} ${styles.liwa}`}><i />Liwa Bank</span><span className={styles.tag}>Data sharing</span></div>
                 <span className={styles.atLogo} dangerouslySetInnerHTML={{ __html: alTareqLogoSvg }} />
                 <div className={styles.atSteps}>
                   <div className={styles.atDone}><i>✓</i>Consent</div>
@@ -216,8 +216,8 @@ export default function OpenFinancePreviewPage() {
                 <div className={styles.status}><span>9:41</span><span>5G</span></div>
                 <div className={styles.appHead}><span className={styles.appLogo}><i />Meridian</span><span className={styles.tag}>Concept</span></div>
                 <div className={styles.appBody}>
-                  <div className={styles.balance}><div className={styles.small}>All your banks</div><div className={styles.big}>AED 84,310</div><div className={styles.small}>Meridian 21,400 · Afaq 62,910</div></div>
-                  <div className={styles.panel}><b>AED 40,000 has sat idle at Afaq for 60 days</b><div className={styles.small}>Moving it to Meridian Saver would earn about AED 1,400 a year.</div></div>
+                  <div className={styles.balance}><div className={styles.small}>All your banks</div><div className={styles.big}>AED 84,310</div><div className={styles.small}>Meridian 21,400 · Liwa 62,910</div></div>
+                  <div className={styles.panel}><b>AED 40,000 has sat idle at Liwa for 60 days</b><div className={styles.small}>Moving it to Meridian Saver would earn about AED 1,400 a year.</div></div>
                   <div className={styles.line}><b>Top up automatically</b><span className={styles.small}>Variable payments</span></div>
                   <div className={styles.line}><b>Keep AED 5,000 in current</b><span className={styles.small}>Sweep rule</span></div>
                   <div className={styles.appCta}>Set up the sweep</div>
