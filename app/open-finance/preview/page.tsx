@@ -23,6 +23,32 @@ import styles from "./preview.module.css";
 // Unlisted: shared by link for feedback, kept out of search, the sitemap
 // (it is deliberately absent from lib/routes.ts), the Markdown twins
 // (scripts/build-markdown.mjs skips it) and every navigation menu.
+/* Fictional bank marks, from the fictional-institutions brand canvas. */
+function MeridianMark() {
+  return (
+    <svg className={styles.mark} viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" strokeWidth="3" />
+      <path d="M20 5c6 5 6 25 0 30" fill="none" stroke="#00A3C4" strokeWidth="3" />
+      <path d="M5 20h30" stroke="currentColor" strokeWidth="2.4" />
+    </svg>
+  );
+}
+
+function LiwaMark() {
+  return (
+    <svg className={styles.mark} viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M20 36V17" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <path
+        d="M20 17c-4-6-10-7-15-5M20 17c4-6 10-7 15-5M20 17c-2-6-6-10-11-11M20 17c2-6 6-10 11-11M20 17c0-5 0-9 0-12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 const path = "/open-finance/preview";
 const title = "Open Finance, as it actually runs (preview)";
 const description =
@@ -157,10 +183,13 @@ export default function OpenFinancePreviewPage() {
           <figure className={styles.phone}>
             <div className={styles.device} aria-hidden="true">
               <div className={styles.screen}>
-                <div className={styles.status}><span>9:41</span><span>5G</span></div>
-                <div className={styles.appHead}><span className={styles.appLogo}><i />Meridian</span><span className={styles.tag}>Concept</span></div>
+                <div className={styles.mTop}>
+                  <div className={styles.status}><span>9:41</span><span>5G</span></div>
+                  <div className={styles.appHead}><span className={styles.appLogo}><MeridianMark />Meridian</span><span className={styles.tag}>Concept</span></div>
+                </div>
                 <div className={styles.appBody}>
                   <span className={styles.small}>Step 3 of 4 · Fund your account</span>
+                  <span className={styles.progress}><i /></span>
                   <strong className={styles.appTitle}>Add money from your other bank</strong>
                   <div className={styles.panel}>
                     <div className={styles.small}>From</div>
@@ -182,7 +211,7 @@ export default function OpenFinancePreviewPage() {
             <div className={styles.device} aria-hidden="true">
               <div className={`${styles.screen} ${styles.atScreen}`}>
                 <div className={styles.status}><span>9:41</span><span>5G</span></div>
-                <div className={`${styles.appHead} ${styles.atHead}`}><span className={`${styles.appLogo} ${styles.liwa}`}><i />Liwa Bank</span><span className={styles.tag}>Data sharing</span></div>
+                <div className={`${styles.appHead} ${styles.atHead}`}><span className={`${styles.appLogo} ${styles.liwa}`}><LiwaMark />Liwa Bank</span><span className={styles.tag}>Data sharing</span></div>
                 <span className={styles.atLogo} dangerouslySetInnerHTML={{ __html: alTareqLogoSvg }} />
                 <div className={styles.atSteps}>
                   <div className={styles.atDone}><i>✓</i>Consent</div>
@@ -213,11 +242,13 @@ export default function OpenFinancePreviewPage() {
           <figure className={styles.phone}>
             <div className={styles.device} aria-hidden="true">
               <div className={styles.screen}>
-                <div className={styles.status}><span>9:41</span><span>5G</span></div>
-                <div className={styles.appHead}><span className={styles.appLogo}><i />Meridian</span><span className={styles.tag}>Concept</span></div>
+                <div className={styles.mTop}>
+                  <div className={styles.status}><span>9:41</span><span>5G</span></div>
+                  <div className={styles.appHead}><span className={styles.appLogo}><MeridianMark />Meridian</span><span className={styles.tag}>Concept</span></div>
+                </div>
                 <div className={styles.appBody}>
-                  <div className={styles.balance}><div className={styles.small}>All your banks</div><div className={styles.big}>AED 84,310</div><div className={styles.small}>Meridian 21,400 · Liwa 62,910</div></div>
-                  <div className={styles.panel}><b>AED 40,000 has sat idle at Liwa for 60 days</b><div className={styles.small}>Moving it to Meridian Saver would earn about AED 1,400 a year.</div></div>
+                  <div className={styles.balance}><div className={styles.small}>Total money · Meridian and linked banks</div><div className={styles.big}>AED 84,310</div><div className={styles.small}>Meridian 21,400 · Liwa 62,910</div></div>
+                  <div className={`${styles.panel} ${styles.nudge}`}><b>AED 40,000 has sat idle at Liwa for 60 days</b><div className={styles.small}>Moving it to Meridian Saver would earn about AED 1,400 a year.</div></div>
                   <div className={styles.line}><b>Top up automatically</b><span className={styles.small}>Variable payments</span></div>
                   <div className={styles.line}><b>Keep AED 5,000 in current</b><span className={styles.small}>Sweep rule</span></div>
                   <div className={styles.appCta}>Set up the sweep</div>

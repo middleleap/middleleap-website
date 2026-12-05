@@ -392,8 +392,8 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  color: #14232b;
-  background: #f6f8f9;
+  color: #052540;
+  background: #f4f6f7;
   border-radius: 26px;
   font: 13px/1.4 var(--font-dm-sans), "DM Sans", sans-serif;
 }
@@ -413,25 +413,43 @@
   padding: 6px 14px 10px;
 }
 
+/* Meridian's app style: a dark header, as in the brand canvas */
+.mTop {
+  color: #fff;
+  background: #052540;
+}
+
+.mTop .appHead {
+  padding-bottom: 12px;
+}
+
+.mTop .appLogo {
+  color: #fff;
+}
+
+.mTop .tag {
+  color: #d3e2ee;
+  border-color: rgba(255, 255, 255, .35);
+}
+
+.mark {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
 .appLogo {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #0e5e63;
+  color: #0b4f80;
   font-size: 13px;
   font-weight: 700;
 }
 
-.appLogo i {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  background: currentColor;
-  transform: rotate(45deg) scale(.75);
-}
-
+/* Liwa Bank's terracotta, on the Al Tareq screen it hosts */
 .liwa {
-  color: #3c4a52;
+  color: #a8432b;
 }
 
 .tag {
@@ -449,8 +467,8 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 9px;
-  padding: 4px 14px 14px;
+  gap: 7px;
+  padding: 8px 14px 12px;
 }
 
 .appTitle {
@@ -459,7 +477,7 @@
 }
 
 .small {
-  color: #5b6b72;
+  color: #4f6070;
   font-size: 11.5px;
 }
 
@@ -470,8 +488,8 @@
 .panel {
   padding: 10px 11px;
   background: #fff;
-  border: 1px solid #dce3e6;
-  border-radius: 8px;
+  border: 1px solid #dde4e8;
+  border-radius: 12px;
   font-size: 12px;
 }
 
@@ -500,8 +518,8 @@
   margin-top: auto;
   padding: 11px;
   color: #fff;
-  background: #0e5e63;
-  border-radius: 7px;
+  background: #0b4f80;
+  border-radius: 12px;
   font-weight: 600;
   text-align: center;
 }
@@ -509,12 +527,35 @@
 .balance {
   padding: 12px;
   color: #fff;
-  background: #0e5e63;
-  border-radius: 8px;
+  background: #0b4f80;
+  border-radius: 14px;
+  box-shadow: inset 0 -3px 0 #00a3c4;
 }
 
 .balance .small {
-  color: #cfe5e6;
+  color: #d3e2ee;
+}
+
+.progress {
+  display: block;
+  height: 4px;
+  background: #dde4e8;
+  border-radius: 2px;
+}
+
+.progress i {
+  display: block;
+  width: 75%;
+  height: 100%;
+  background: #00a3c4;
+  border-radius: 2px;
+}
+
+/* Meridian's one amber note */
+.nudge {
+  background: #fdf3e7;
+  border-color: #f2c995;
+  border-left: 3px solid #e08a2e;
 }
 
 .big {
