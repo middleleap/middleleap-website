@@ -11,6 +11,7 @@ import {
   capabilityReach,
   feedbackHref,
   feedbackWhatsAppNumber,
+  labAccessHref,
   headlineFigures,
   previewDataAsOf,
   previewReadOn,
@@ -78,6 +79,7 @@ const readinessClass = {
 export default function OpenFinancePreviewPage() {
   const feedback = feedbackHref(contactEmail);
   const feedbackOnWhatsApp = feedbackWhatsAppNumber !== null;
+  const labAccess = labAccessHref(contactEmail);
 
   return (
     <main className={styles.shell} id="problem" tabIndex={-1}>
@@ -371,6 +373,14 @@ export default function OpenFinancePreviewPage() {
           </a>
           <p className={styles.note}>
             The questions are already typed in; answer as briefly as you like. Short answers are fine.
+          </p>
+          <p className={styles.note}>
+            The full journey explorer and clickable use case prototypes, each with a slide deck, are in
+            the MiddleLeap lab, by invitation.{" "}
+            <a href={labAccess} {...(feedbackOnWhatsApp ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              {feedbackOnWhatsApp ? "Ask for access on WhatsApp" : "Ask for access by email"}
+              {feedbackOnWhatsApp && <span className={styles.srOnly}> (opens in a new tab)</span>}
+            </a>
           </p>
           <p className={styles.note}>
             Want this for your institution? The Open Finance Readiness &amp; Value Review is a
