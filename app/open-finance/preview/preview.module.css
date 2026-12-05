@@ -189,8 +189,7 @@
 .secondaryAction:focus-visible,
 .phones:focus-visible,
 .note a:focus-visible,
-.table a:focus-visible,
-.shot a:focus-visible {
+.table a:focus-visible {
   outline: 2px solid var(--ember-500);
   outline-offset: 3px;
 }
@@ -732,10 +731,6 @@
   margin: 20px 0 0;
   background: var(--ink-0);
   border: 1px solid var(--ink-border);
-}
-
-.shot a {
-  display: block;
 }
 
 .shot img {

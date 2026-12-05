@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ExternalArrow } from "@/components/ExternalArrow";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { ZoomableShot } from "@/components/ZoomableShot";
 import { alTareqLogoSvg, alTareqMarkSvg } from "@/lib/alTareqMarks";
 import { bookingLinkProps, contactEmail } from "@/lib/contact";
 import { founder } from "@/lib/founder";
@@ -240,22 +240,16 @@ export default function OpenFinancePreviewPage() {
           your institution.
         </p>
         <figure className={styles.shot}>
-          <a href="/media/open-finance-preview/shot-matrix.webp">
-            <Image src="/media/open-finance-preview/shot-matrix.webp" alt="Value and bank-readiness matrix of journeys, with the selected journey's detail panel" width={1600} height={1290} />
-          </a>
+          <ZoomableShot src="/media/open-finance-preview/shot-matrix.webp" alt="Value and bank-readiness matrix of journeys, with the selected journey's detail panel" width={1600} height={1290} />
           <figcaption>Value against the number of banks that serve every API a journey needs. The highlighted journey is live at 8 of 9 banks.</figcaption>
         </figure>
         <div className={styles.shots}>
           <figure className={styles.shot}>
-            <a href="/media/open-finance-preview/shot-clocks.webp">
-              <Image src="/media/open-finance-preview/shot-clocks.webp" alt="Two clocks: what the banks serve and what the institution can do, and when" width={1600} height={1321} />
-            </a>
+            <ZoomableShot src="/media/open-finance-preview/shot-clocks.webp" alt="Two clocks: what the banks serve and what the institution can do, and when" width={1600} height={1321} />
             <figcaption>Two clocks: a journey&apos;s phase is the later of market readiness and the institution&apos;s own.</figcaption>
           </figure>
           <figure className={`${styles.shot} ${styles.shotCrop}`}>
-            <a href="/media/open-finance-preview/shot-banks.webp">
-              <Image src="/media/open-finance-preview/shot-banks.webp" alt="Table of what the nine banks serve, API by API" width={1600} height={2802} />
-            </a>
+            <ZoomableShot src="/media/open-finance-preview/shot-banks.webp" alt="Table of what the nine banks serve, API by API" width={1600} height={2802} />
             <figcaption>What the nine banks actually serve, API by API, from public traffic data. Select an image to see it full size.</figcaption>
           </figure>
         </div>
