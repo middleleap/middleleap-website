@@ -1,0 +1,68 @@
+.trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.trigger:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--ember-500);
+  outline-offset: 3px;
+}
+
+.dialog {
+  width: min(1200px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--bone-0);
+  background: var(--ink-0);
+  border: 1px solid var(--ink-border);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.78);
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  background: var(--ink-1);
+  border-bottom: 1px solid var(--ink-border);
+  font-size: var(--fs-small);
+}
+
+.close {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 8px 16px;
+  color: var(--bone-0);
+  background: transparent;
+  border: 1px solid var(--bone-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.full {
+  display: block;
+  width: 100%;
+  height: auto;
+}

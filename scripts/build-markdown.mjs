@@ -17,7 +17,9 @@ import TurndownService from "turndown";
 export const siteUrl = "https://www.middleleap.com";
 
 // Exported HTML that is not a page an agent would ask for.
-const skippedPages = new Set(["404.html", "_not-found.html"]);
+// open-finance/preview is an unlisted feedback page: no Markdown twin, so
+// agents that negotiate text/markdown cannot surface it either.
+const skippedPages = new Set(["404.html", "_not-found.html", "open-finance/preview.html"]);
 
 function decode(value) {
   return value
