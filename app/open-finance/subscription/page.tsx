@@ -49,7 +49,7 @@ function Picture({ id }: { id: Inclusion["id"] }) {
           <span className={styles.phone} />
           <span className={`${styles.phone} ${styles.phoneBack}`} />
           <span className={styles.deck}><i /><b /><u /></span>
-          <span className={styles.count}>+1 a month</span>
+          <span className={styles.count}>Growing</span>
         </div>
       );
     case "skills":
