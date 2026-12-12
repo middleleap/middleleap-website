@@ -142,16 +142,16 @@ export default function OpenFinanceSubscriptionPage() {
           <p className={styles.eyebrow}>Open Finance · Subscription</p>
           <h1 id="sub-title">UAE Open Finance, <em>kept current</em> for your team</h1>
           <p className={styles.lede}>
-            Show your board a working Open Finance journey this month. A growing library of
+            Show your board a working Open Finance journey. A growing library of
             clickable prototypes and decks, the skills your team uses with Claude, and a monthly
-            note on what changed in the Standards and which banks went live.
+            note on what changed in the Standards and how many of the major banks are live.
           </p>
         </div>
         <aside className={styles.price} aria-labelledby="price-title">
           <p className={styles.label}>Per institution, per year</p>
           <h2 id="price-title">{priceLine()}</h2>
           <p>{seatsLine()}</p>
-          <p>For {audiences.join(", ").replace(/, ([^,]*)$/, " and $1").toLowerCase()}. Named people get access to the MiddleLeap lab and a private folder.</p>
+          <p>For {audiences.join(", ").replace(/, ([^,]*)$/, " and $1").toLowerCase()}. Named people get access to the MiddleLeap lab.</p>
           <div className={styles.actions}>
             <a className={styles.primaryAction} {...bookingLinkProps}>
               Book the free review<span className={styles.srOnly}> (opens in a new tab)</span>
@@ -215,8 +215,8 @@ export default function OpenFinanceSubscriptionPage() {
           <p className={styles.intro}>
             Open Finance OS, the community site MiddleLeap founded, stays free and open: the
             evidence on who runs what, the back-office requirements, the Data Sandbox and the use
-            case catalogue. A work email opens a sample of the lab: three prototypes, the explorer
-            and sample skill output.
+            case catalogue. Anyone can ask for an invitation to a sample of the lab: three
+            prototypes and the explorer.
           </p>
         </div>
         <div className={styles.actions}>

@@ -31,7 +31,7 @@ export const inclusions: readonly Inclusion[] = [
     id: "library",
     label: "Library",
     title: "Prototypes and decks",
-    body: "Use cases as clickable journeys, with the Al Tareq screens and a slide deck each, on fictional banks. A new one every month.",
+    body: "Use cases as clickable journeys, with the Al Tareq screens and a slide deck each, on fictional banks. New ones are added through the year.",
   },
   {
     id: "skills",
@@ -49,13 +49,13 @@ export const inclusions: readonly Inclusion[] = [
     id: "explorer",
     label: "Explorer",
     title: "Where each journey stands",
-    body: "Journeys placed by value and by how many banks serve them, kept current as banks go live.",
+    body: "Journeys placed by value and by how many major banks have live traffic for them, kept current.",
   },
   {
     id: "backoffice",
     label: "Back office",
     title: "The back-office demo",
-    body: "Consent operations, disputes and reconciliation on synthetic data, with each release.",
+    body: "Consent operations, disputes and reconciliation on synthetic data.",
   },
   {
     id: "briefing",
@@ -67,7 +67,7 @@ export const inclusions: readonly Inclusion[] = [
 
 export const cadence = [
   { when: "Always", what: "Library, explorer and back-office demo", focus: false },
-  { when: "Every month", what: "A note, a new use case and skill updates", focus: true },
+  { when: "Every month", what: "A note, and skill updates as the Standards move", focus: true },
   { when: "Every quarter", what: "A briefing with Michael", focus: false },
   { when: "On request", what: "Services on subscriber terms", focus: false },
 ] as const;
@@ -76,12 +76,12 @@ export const services = [
   {
     name: "On-brand prototype",
     what: "Your chosen use case in your brand and app style, with the API calls, consent wording and business rules drafted for your compliance team.",
-    length: "About two weeks",
+    length: "Typically about two weeks",
   },
   {
     name: "Back-office pilot",
     what: "The Open Finance back office set up for your products, on your test data.",
-    length: "A pilot, then a licence",
+    length: "A pilot",
   },
   {
     name: "Delivery with Loom Shuttle",

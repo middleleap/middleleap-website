@@ -41,3 +41,11 @@ describe("open finance subscription", () => {
     for (const s of services) expect(s.what.length).toBeGreaterThan(20);
   });
 });
+
+describe("subscription page copy", () => {
+  it("names no client or bid", async () => {
+    const { readFileSync } = await import("node:fs");
+    const copy = readFileSync("app/open-finance/subscription/page.tsx", "utf8");
+    expect(copy).not.toMatch(/\bNBF\b|Fujairah|adesso/i);
+  });
+});
