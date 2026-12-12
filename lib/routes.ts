@@ -39,4 +39,4 @@ export const routes = [
  * Markdown twins, llms.txt or any navigation, and served with noindex. The
  * sitemap parity test skips exactly these.
  */
-export const unlistedRoutes = ["/open-finance/preview"] as const;
+export const unlistedRoutes = ["/open-finance/preview", "/open-finance/subscription"] as const;
