@@ -26,13 +26,24 @@ describe("open finance subscription", () => {
 
   it("shows no price until one is set", () => {
     expect(priceLine(null)).toBe("Price on request");
-    expect(priceLine({ fromAed: 120000, namedPeople: 10 })).toBe("From AED 120,000");
-    expect(seatsLine({ fromAed: 120000, namedPeople: 10 })).toContain("up to 10 named people");
+    expect(priceLine({ fromAed: 120000 })).toBe("From AED 120,000");
   });
 
-  it("offers pay by bank only when it is switched on", () => {
+  it("covers the whole institution by email domain, not named people", () => {
+    expect(seatsLine()).toContain("work email at your institution's domain");
+    expect(seatsLine()).not.toMatch(/named/i);
+  });
+
+  it("renews yearly by invoice, with the Ziina link only when it is switched on", () => {
+    expect(paymentLine(false)).toContain("Renews each year by invoice");
     expect(paymentLine(false)).not.toContain("Ziina");
     expect(paymentLine(true)).toContain("Ziina");
+  });
+
+  it("does not call the payment Open Finance until Ziina confirms it", () => {
+    for (const line of [paymentLine(false), paymentLine(true)]) {
+      expect(line).not.toMatch(/open finance|pay by bank(?! transfer)/i);
+    }
   });
 
   it("names no real client and keeps every service described", () => {

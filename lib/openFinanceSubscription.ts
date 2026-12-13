@@ -10,14 +10,16 @@ import { capabilityReach, previewDataAsOf } from "./openFinancePreview";
  * The annual price per institution. `null` until Michael sets it: the page then
  * says the price is on request rather than showing a placeholder.
  */
-export const subscriptionPrice: { fromAed: number; namedPeople: number } | null = null;
+export const subscriptionPrice: { fromAed: number } | null = null;
 
 /**
- * Pay-by-bank through Ziina, an Open Finance payment. Off until MiddleLeap's
- * Ziina business account is set up and checked; the page then offers invoice
- * and bank transfer only.
+ * The yearly renewal invoice can carry a Ziina payment link beside bank
+ * transfer. Off until MiddleLeap's Ziina business account is set up and
+ * checked; the page then offers bank transfer only. The wording does not call
+ * it an Open Finance payment: Ziina has not confirmed that a business payment
+ * link can be settled by bank.
  */
-export const payByBankEnabled = false;
+export const ziinaLinkEnabled = false;
 
 export type Inclusion = {
   id: "library" | "skills" | "note" | "explorer" | "backoffice" | "briefing";
@@ -111,13 +113,16 @@ export function priceLine(price = subscriptionPrice): string {
   return `From AED ${price.fromAed.toLocaleString("en-GB")}`;
 }
 
-export function seatsLine(price = subscriptionPrice): string {
-  if (!price) return "Covers a set number of named people at your institution.";
-  return `Covers up to ${price.namedPeople} named people at your institution.`;
+/**
+ * Access is per institution: the lab admits everyone signing in with a work
+ * email at the institution's domain, so there is no list of named people.
+ */
+export function seatsLine(): string {
+  return "Covers your whole team: anyone with a work email at your institution's domain.";
 }
 
-export function paymentLine(enabled = payByBankEnabled): string {
-  return enabled
-    ? "Pay against an invoice by bank transfer, or pay by bank through Ziina, an Open Finance payment."
-    : "Paid yearly against an invoice, by bank transfer.";
+export function paymentLine(ziina = ziinaLinkEnabled): string {
+  return ziina
+    ? "Renews each year by invoice. Pay by bank transfer, or by card through the Ziina link on the invoice."
+    : "Renews each year by invoice, paid by bank transfer.";
 }

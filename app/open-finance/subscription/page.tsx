@@ -151,7 +151,7 @@ export default function OpenFinanceSubscriptionPage() {
           <p className={styles.label}>Per institution, per year</p>
           <h2 id="price-title">{priceLine()}</h2>
           <p>{seatsLine()}</p>
-          <p>For {audiences.join(", ").replace(/, ([^,]*)$/, " and $1").toLowerCase()}. Named people get access to the MiddleLeap lab.</p>
+          <p>For {audiences.join(", ").replace(/, ([^,]*)$/, " and $1").toLowerCase()}. Your people sign in to the MiddleLeap lab with a one-time code sent to their work email.</p>
           <div className={styles.actions}>
             <a className={styles.primaryAction} {...bookingLinkProps}>
               Book the free review<span className={styles.srOnly}> (opens in a new tab)</span>
