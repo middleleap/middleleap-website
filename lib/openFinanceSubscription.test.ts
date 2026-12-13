@@ -10,9 +10,9 @@ import {
 } from "./openFinanceSubscription";
 
 describe("open finance subscription", () => {
-  it("lists six inclusions with unique ids", () => {
-    expect(inclusions).toHaveLength(6);
-    expect(new Set(inclusions.map((i) => i.id)).size).toBe(6);
+  it("sells only what goes beyond the free tier", () => {
+    expect(inclusions.map((i) => i.id)).toEqual(["library", "skills", "note", "briefing"]);
+    expect(JSON.stringify({ inclusions, cadence })).not.toMatch(/explorer|back.office demo/i);
   });
 
   it("emphasises exactly one cadence step, the monthly one", () => {

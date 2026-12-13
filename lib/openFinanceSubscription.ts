@@ -22,12 +22,15 @@ export const subscriptionPrice: { fromAed: number } | null = null;
 export const ziinaLinkEnabled = false;
 
 export type Inclusion = {
-  id: "library" | "skills" | "note" | "explorer" | "backoffice" | "briefing";
+  id: "library" | "skills" | "note" | "briefing";
   label: string;
   title: string;
   body: string;
 };
 
+// Only what a subscriber gets beyond the free tier. The journeys explorer is in
+// the free lab sampler and the back-office walkthrough is free on request, so
+// neither is sold here; the page lists both under "What stays free".
 export const inclusions: readonly Inclusion[] = [
   {
     id: "library",
@@ -48,18 +51,6 @@ export const inclusions: readonly Inclusion[] = [
     body: "Changes in the Standards and errata, what they mean for your screens and APIs, and where the banks stand.",
   },
   {
-    id: "explorer",
-    label: "Explorer",
-    title: "Where each journey stands",
-    body: "Journeys placed by value and by how many major banks have live traffic for them, kept current.",
-  },
-  {
-    id: "backoffice",
-    label: "Back office",
-    title: "The back-office demo",
-    body: "Consent operations, disputes and reconciliation on synthetic data.",
-  },
-  {
     id: "briefing",
     label: "Briefing",
     title: "A quarterly briefing",
@@ -68,7 +59,7 @@ export const inclusions: readonly Inclusion[] = [
 ];
 
 export const cadence = [
-  { when: "Always", what: "Library, explorer and back-office demo", focus: false },
+  { when: "Always", what: "The library and the skills pack", focus: false },
   { when: "Every month", what: "A note, and skill updates as the Standards move", focus: true },
   { when: "Every quarter", what: "A briefing with Michael", focus: false },
   { when: "On request", what: "Services on subscriber terms", focus: false },

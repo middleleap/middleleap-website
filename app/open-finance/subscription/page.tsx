@@ -78,33 +78,6 @@ function Picture({ id }: { id: Inclusion["id"] }) {
           </div>
         </div>
       );
-    case "explorer":
-      return (
-        <div className={`${styles.pic} ${styles.picExplorer}`} aria-hidden="true">
-          <svg viewBox="0 0 300 130" preserveAspectRatio="none">
-            <line x1="20" y1="112" x2="290" y2="112" />
-            <line x1="20" y1="10" x2="20" y2="112" />
-            <rect x="230" y="22" width="9" height="9" /><rect x="246" y="40" width="9" height="9" />
-            <rect x="214" y="56" width="9" height="9" /><rect x="120" y="70" width="9" height="9" />
-            <rect x="88" y="86" width="9" height="9" /><rect x="160" y="34" width="9" height="9" />
-            <rect className={styles.diamond} x="52" y="30" width="10" height="10" transform="rotate(45 57 35)" />
-          </svg>
-          <span className={styles.axisY}>value</span>
-          <span className={styles.axisX}>banks live</span>
-          <span className={styles.open}>open space</span>
-        </div>
-      );
-    case "backoffice":
-      return (
-        <div className={`${styles.pic} ${styles.picBackoffice}`} aria-hidden="true">
-          <div className={styles.table}>
-            <span>Consent</span><span>Status</span><span />
-            <span>CNS-0142</span><span>Authorised</span><b className={styles.ok}>OK</b>
-            <span>CNS-0143</span><span>Revoked</span><b>Closed</b>
-            <span>DSP-0021</span><span>Dispute open</span><b className={styles.due}>Due 2d</b>
-          </div>
-        </div>
-      );
     case "briefing":
       return (
         <div className={`${styles.pic} ${styles.picBriefing}`} aria-hidden="true">
@@ -170,7 +143,7 @@ export default function OpenFinanceSubscriptionPage() {
 
       <section className={`${styles.band} ${styles.alt}`} aria-labelledby="glance-title">
         <h2 id="glance-title">What you get, <em>at a glance</em></h2>
-        <p className={styles.intro}>Six things for your team, kept current through the year.</p>
+        <p className={styles.intro}>Four things for your team, kept current through the year.</p>
         <ul className={styles.tiles}>
           {inclusions.map((item) => (
             <li key={item.id} className={styles.tile}>
@@ -216,7 +189,8 @@ export default function OpenFinanceSubscriptionPage() {
             Open Finance OS, the community site MiddleLeap founded, stays free and open: the
             evidence on who runs what, the back-office requirements, the Data Sandbox and the use
             case catalogue. Anyone can ask for an invitation to a sample of the lab: three
-            prototypes and the explorer.
+            prototypes and the journeys explorer. A walkthrough of the back-office demo is free
+            on request.
           </p>
         </div>
         <div className={styles.actions}>
