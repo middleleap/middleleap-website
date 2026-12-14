@@ -2,7 +2,7 @@
 // carry noindex, which Lighthouse's SEO category scores as a failure, so they
 // are held to the same budgets except that category, and to its other audits
 // one by one instead.
-const unlisted = ["/open-finance/preview"];
+const unlisted = ["/open-finance/preview", "/open-finance/subscription"];
 const unlistedPattern = `(${unlisted.map((route) => route.replace(/[/.]/g, "\\$&")).join("|")})\\.html$`;
 
 const budgets = {

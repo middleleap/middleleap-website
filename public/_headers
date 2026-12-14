@@ -26,3 +26,7 @@
 # Unlisted feedback page (app/open-finance/preview): shared by link only.
 /open-finance/preview
   X-Robots-Tag: noindex, nofollow
+
+# Unlisted draft offer (app/open-finance/subscription): shared by link only.
+/open-finance/subscription
+  X-Robots-Tag: noindex, nofollow
