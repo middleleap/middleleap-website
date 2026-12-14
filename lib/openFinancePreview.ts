@@ -190,3 +190,18 @@ export function feedbackHref(contactEmail: string): string {
   }
   return `mailto:${contactEmail}?subject=${encodeURIComponent("Open Finance preview feedback")}&body=${encodeURIComponent(feedbackMessage)}`;
 }
+
+/**
+ * The lab (lab.middleleap.com) holds the full explorer and the use case
+ * prototypes behind an email sign-in. Asking for access uses the same
+ * channel as feedback: WhatsApp once the number is set, email until then.
+ */
+export const labAccessMessage =
+  "Please give me access to the MiddleLeap lab. The email address I'll sign in with is: ";
+
+export function labAccessHref(contactEmail: string): string {
+  if (feedbackWhatsAppNumber) {
+    return `https://wa.me/${feedbackWhatsAppNumber}?text=${encodeURIComponent(labAccessMessage)}`;
+  }
+  return `mailto:${contactEmail}?subject=${encodeURIComponent("Access to the MiddleLeap lab")}&body=${encodeURIComponent(labAccessMessage)}`;
+}
