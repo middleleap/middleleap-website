@@ -557,11 +557,12 @@
   text-transform: uppercase;
 }
 
-.shiftConclusion {
-  max-width: 760px;
-  margin: var(--s-6) 0 0 auto;
-  color: var(--bone-1);
-  font: 400 22px/1.4 var(--font-instrument-serif), "Instrument Serif", serif;
+.shiftIntro {
+  max-width: 720px;
+  margin-top: var(--s-3);
+  color: var(--bone-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
 }
 
 .capabilityGrid {
@@ -900,6 +901,7 @@
   line-height: var(--lh-body);
 }
 
+.shift .sectionIntro h2 em,
 .proofPractice .sectionIntro h2 em {
   color: var(--ember-500);
   font-style: italic;

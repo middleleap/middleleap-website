@@ -90,21 +90,32 @@ const structuredData = {
   ],
 };
 
-const shifts = [
+const judgement: Array<{
+  number: string;
+  title: string;
+  detail: string;
+  href?: string;
+  linkLabel?: string;
+}> = [
   {
     number: "01",
-    title: "Regulated market shifts",
-    question: "How will new mandates become market position and advantage?",
+    title: "Responsibility",
+    detail:
+      "A named senior lead owns the mandate from framing to working capability. Decisions stay with your accountable executives.",
   },
   {
     number: "02",
-    title: "Platform businesses",
-    question: "How will APIs, partners and ecosystems create value?",
+    title: "Perspective",
+    detail:
+      "20 years inside banks, telcos and fintechs, including the first bank certified under the UAE Open Finance framework and 250,000 business customers moved to a new platform at Danske Bank. That tells us which plausible answer will survive certification, the risk committee and the first live transaction.",
+    href: "#experience",
+    linkLabel: "See the operating evidence",
   },
   {
     number: "03",
-    title: "AI-native operations",
-    question: "How must the organisation work differently to compete?",
+    title: "Proof before commitment",
+    detail:
+      "We rank options by building them: decision-grade proofs your leaders can test before they fund.",
   },
 ];
 
@@ -137,7 +148,7 @@ const capabilities: Array<{
     href: "/the-loom",
     linkLabel: "Explore governed AI delivery",
     detail:
-      "Value-stream redesign, agentic workflows, product and engineering models, governance and control.",
+      "Value-stream redesign, agentic workflows, governance and control. Roles built around who decides and who is accountable.",
   },
   {
     number: "04",
@@ -225,13 +236,11 @@ export default function HomePage() {
             From strategic mandate<br />to <em>market execution.</em>
           </h1>
           <p className={styles.positioning}>
-            Operator-led advisory for regulated platform businesses.
+            Operator-led advisory for banks, fintechs, infrastructure providers and telecoms.
           </p>
           <p className={styles.lede}>
-            MiddleLeap helps banks, fintechs, financial infrastructure providers,
-            telecommunications companies and other regulated platform businesses
-            navigate market shifts, design scalable platforms and build AI-native
-            operating models.
+            AI now drafts strategy, architecture and code in hours. We help you
+            choose what to run, and we stay until it runs.
           </p>
           <div className={styles.actions}>
             <a className={styles.primaryAction} href="#engage">Discuss a strategic mandate</a>
@@ -249,24 +258,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.shift}>
+      <section className={styles.shift} id="judgement" aria-labelledby="judgement-title">
         <div className={styles.sectionIntro}>
-          <p className={styles.eyebrow}>The new mandate</p>
-          <h2>Financial services is being redesigned around platforms, ecosystems and intelligent agents.</h2>
+          <p className={styles.eyebrow}>The scarce part</p>
+          <div>
+            <h2 id="judgement-title">
+              AI multiplies the options. <em>Someone still signs.</em>
+            </h2>
+            <p className={styles.shiftIntro}>
+              Models now produce credible strategy papers, architectures and code in
+              hours. In a regulated institution that makes the hard part harder: more
+              options, each plausible, few of them right for your regulator, your ledger
+              and your risk appetite. The choice stays with accountable people. We help
+              them make it and carry it into production.
+            </p>
+          </div>
         </div>
         <div className={styles.shiftGrid}>
-          {shifts.map((shift) => (
-            <article key={shift.number}>
-              <span>{shift.number}</span>
-              <h3>{shift.title}</h3>
-              <p>{shift.question}</p>
+          {judgement.map((item) => (
+            <article key={item.number}>
+              <span>{item.number}</span>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+              {item.href ? (
+                <a className={styles.capabilityLink} href={item.href}>
+                  {item.linkLabel} →
+                </a>
+              ) : null}
             </article>
           ))}
         </div>
-        <p className={styles.shiftConclusion}>
-          Compliance and new technology are the starting point. The opportunity
-          is to redesign the proposition, ecosystem and operating model together.
-        </p>
       </section>
 
       <section className={styles.expertise} id="expertise">
@@ -474,7 +495,8 @@ export default function HomePage() {
             </h2>
             <p className={styles.proofPracticeIntro}>
               Every position MiddleLeap takes on agentic workflows, governance and AI-enabled
-              delivery is tested on our own products first. Then, occasionally, we are asked to teach it.
+              delivery is tested on our own products first: models draft, a named person
+              approves what ships. Then, occasionally, we are asked to teach it.
             </p>
           </div>
         </div>
